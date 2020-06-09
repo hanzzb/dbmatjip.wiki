@@ -1,0 +1,3 @@
+- button -> submit
+- 변수명 설정
+-html 2 fieldset side by side --> 검색ui 바꿀때 참고
