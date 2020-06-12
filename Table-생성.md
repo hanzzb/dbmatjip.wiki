@@ -1,0 +1,3 @@
+CREATE TABLE restaurant( restaurant_id INT NOT NULL AUTO_INCREMENT, gu VARCHAR(60) NOT NULL, restaurant_type VARCHAR(60) NOT NULL, hot_place VARCHAR(60), PRIMARY KEY(restaurant_id) );
+
+CREATE TABLE restaurant_info( restaurant_id INT NOT NULL, restaurant_name varchar(60) NOT NULL, restaurant_address varchar(100) NOT NULL, star double, number_of_review int, PRIMARY KEY(restaurant_id), FOREIGN KEY (restaurant_id) REFERENCES restaurant(restaurant_id) ON DELETE CASCADE );
