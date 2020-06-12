@@ -9,4 +9,4 @@ CREATE TABLE broadcasting_restaurant(restaurant_id INT NOT NULL, program VARCHAR
 alter table recommend default character set utf8 collate utf8_general_ci;
 alter table broadcasting_restaurant default character set utf8 collate utf8_general_ci;
 
-
+CREATE TABLE member( member_id VARCHAR(15) NOT NULL, member_pw VARCHAR(20) NOT NULL, email VARCHAR(30) NOT NULL, PRIMARY KEY(member_id));
