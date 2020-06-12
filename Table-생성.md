@@ -1,3 +1,12 @@
 CREATE TABLE restaurant( restaurant_id INT NOT NULL AUTO_INCREMENT, gu VARCHAR(60) NOT NULL, restaurant_type VARCHAR(60) NOT NULL, hot_place VARCHAR(60), PRIMARY KEY(restaurant_id) );
 
 CREATE TABLE restaurant_info( restaurant_id INT NOT NULL, restaurant_name varchar(60) NOT NULL, restaurant_address varchar(100) NOT NULL, star double, number_of_review int, PRIMARY KEY(restaurant_id), FOREIGN KEY (restaurant_id) REFERENCES restaurant(restaurant_id) ON DELETE CASCADE );
+
+CREATE TABLE recommend( restaurant_id INT NOT NULL, option_age VARCHAR(60) NOT NULL, option_price VARCHAR(60) NOT NULL, option_mood VARCHAR(60) NOT NULL, PRIMARY KEY(restaurant_id),FOREIGN KEY (restaurant_id) REFERENCES restaurant(restaurant_id) ON DELETE CASCADE  );
+
+CREATE TABLE broadcasting_restaurant(restaurant_id INT NOT NULL, program VARCHAR(60) NOT NULL, PRIMARY KEY(restaurant_id),FOREIGN KEY (restaurant_id) REFERENCES restaurant(restaurant_id) ON DELETE CASCADE);
+
+alter table recommend default character set utf8 collate utf8_general_ci;
+alter table broadcasting_restaurant default character set utf8 collate utf8_general_ci;
+
+
