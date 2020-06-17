@@ -1,6 +1,6 @@
-CREATE TABLE restaurant( restaurant_id INT NOT NULL AUTO_INCREMENT, gu VARCHAR(60) NOT NULL, restaurant_type VARCHAR(60) NOT NULL, hot_place VARCHAR(60), PRIMARY KEY(restaurant_id) );
+CREATE TABLE restaurant( restaurant_id INT NOT NULL AUTO_INCREMENT, restaurant_name varchar(60) NOT NULL, gu VARCHAR(60) NOT NULL, restaurant_type VARCHAR(60) NOT NULL, hot_place VARCHAR(60), PRIMARY KEY(restaurant_id) );
 
-CREATE TABLE restaurant_info( restaurant_id INT NOT NULL, restaurant_name varchar(60) NOT NULL, restaurant_address varchar(100) NOT NULL, star double, number_of_review int, PRIMARY KEY(restaurant_id), FOREIGN KEY (restaurant_id) REFERENCES restaurant(restaurant_id) ON DELETE CASCADE );
+CREATE TABLE restaurant_info( restaurant_id INT NOT NULL, restaurant_address varchar(100) NOT NULL, number_of_review int, star double, PRIMARY KEY(restaurant_id), FOREIGN KEY (restaurant_id) REFERENCES restaurant(restaurant_id) ON DELETE CASCADE );
 
 CREATE TABLE recommend( restaurant_id INT NOT NULL, option_age VARCHAR(60) NOT NULL, option_price VARCHAR(60) NOT NULL, option_mood VARCHAR(60) NOT NULL, PRIMARY KEY(restaurant_id),FOREIGN KEY (restaurant_id) REFERENCES restaurant(restaurant_id) ON DELETE CASCADE  );
 
