@@ -10,3 +10,13 @@ alter table recommend default character set utf8 collate utf8_general_ci;
 alter table broadcasting_restaurant default character set utf8 collate utf8_general_ci;
 
 CREATE TABLE member( member_id VARCHAR(15) NOT NULL, member_pw VARCHAR(20) NOT NULL, email VARCHAR(30) NOT NULL, PRIMARY KEY(member_id));
+
+
+
+CREATE TABLE mylist(
+member_id varchar(15) NOT NULL,
+restaurant_id INT NOT NULL, 
+PRIMARY KEY(member_id, restaurant_id),
+FOREIGN KEY (member_id) REFERENCES member(member_id) ON DELETE CASCADE,
+FOREIGN KEY (restaurant_id) REFERENCES restaurant(restaurant_id) ON DELETE CASCADE
+);
