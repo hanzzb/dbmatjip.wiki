@@ -20,3 +20,11 @@ PRIMARY KEY(member_id, restaurant_id),
 FOREIGN KEY (member_id) REFERENCES member(member_id) ON DELETE CASCADE,
 FOREIGN KEY (restaurant_id) REFERENCES restaurant(restaurant_id) ON DELETE CASCADE
 );
+
+CREATE TABLE review_list( review_number INT NOT NULL AUTO_INCREMENT,
+restaurant_id INT NOT NULL,
+member_id varchar(15) NOT NULL,
+review varchar(300) NOT NULL,
+PRIMARY KEY (review_number),
+FOREIGN KEY (member_id) REFERENCES member(member_id) ON DELETE CASCADE,
+FOREIGN KEY (restaurant_id) REFERENCES restaurant(restaurant_id) ON DELETE CASCADE );
