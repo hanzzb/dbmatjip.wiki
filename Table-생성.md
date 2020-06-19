@@ -14,12 +14,14 @@ CREATE TABLE member( member_id VARCHAR(15) NOT NULL, member_pw VARCHAR(20) NOT N
 
 
 CREATE TABLE mylist(
+mylist_id INT NOT NULL AUTO_INCREMENT,
 member_id varchar(15) NOT NULL,
 restaurant_id INT NOT NULL, 
-PRIMARY KEY(member_id, restaurant_id),
+PRIMARY KEY(mylist_id),
 FOREIGN KEY (member_id) REFERENCES member(member_id) ON DELETE CASCADE,
 FOREIGN KEY (restaurant_id) REFERENCES restaurant(restaurant_id) ON DELETE CASCADE
 );
+
 
 CREATE TABLE review_list( review_number INT NOT NULL AUTO_INCREMENT,
 restaurant_id INT NOT NULL,
